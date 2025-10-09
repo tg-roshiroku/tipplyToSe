@@ -54,9 +54,27 @@ SE_CURRENCY=PLN
 
 ## Uruchomienie
 
+### Metoda 1: Docker Compose (zalecane)
+
+Po skonfigurowaniu pliku `.env`, uruchom aplikację za pomocą Docker:
+
+```bash
+docker-compose up -d
+```
+
+Aplikacja będzie działać w tle i automatycznie restartować się w przypadku błędów.
+
+Przydatne komendy:
+- `docker-compose logs -f` - podgląd logów w czasie rzeczywistym
+- `docker-compose stop` - zatrzymanie aplikacji
+- `docker-compose restart` - restart aplikacji
+- `docker-compose down` - zatrzymanie i usunięcie kontenera
+
+### Metoda 2: Bezpośrednio z Node.js
+
 Po skonfigurowaniu, uruchom aplikację komendą:
 
-```
+```bash
 npm start
 ```
 
@@ -72,4 +90,5 @@ Aplikacja będzie nasłuchiwać donacji z Tipply i automatycznie przekazywać je
 ## Uwagi
 
 - Aplikacja musi być stale uruchomiona, aby przechwytywać donacje
-- Aby uruchamiać aplikację w tle, rozważ użycie narzędzi takich jak PM2 lub systemd
+- Docker Compose automatycznie zarządza aplikacją i restartuje ją w przypadku błędów
+- Alternatywnie, można użyć narzędzi takich jak PM2 lub systemd przy uruchomieniu bezpośrednio przez Node.js
