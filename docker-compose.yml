@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  tipply-to-se:
+    build: .
+    container_name: tipply-to-se
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    dns:
+      - 1.1.1.1
+    volumes:
+      # Mount src for development (optional, comment out for production)
+      - ./src:/app/src
+      - ./index.js:/app/index.js
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
