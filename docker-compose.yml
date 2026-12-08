@@ -4,7 +4,10 @@ services:
   tipply-to-se:
     build: .
     container_name: tipply-to-se
-    restart: unless-stopped
+    # The app retries its connection 10 times and then exits 0. Restart only on
+    # crashes (at most 5 times): with unless-stopped a broken login (no main
+    # SID) looped 7,000+ times on the shared home server.
+    restart: on-failure:5
     env_file:
       - .env
     environment:
